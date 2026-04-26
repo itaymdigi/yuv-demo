@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YUV — Digital Craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Assistant:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #FF1464;
+      --yellow: #E5FF00;
+      --black: #0A0A0A;
+      --off-white: #FAFAF7;
+      --bone: #F5EEE4;
+      --charcoal: #1A1A1A;
+      --warm-gray: #8B8680;
+      --light-gray: #A8A39D;
+      --font-display: 'Anton', 'Rubik', sans-serif;
+      --font-body: 'Inter', 'Assistant', sans-serif;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background-color: var(--off-white);
+      font-family: var(--font-body);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      mix-blend-mode: difference;
+    }
+
+    nav .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: #fff;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-toggle button.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 3rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 70vw;
+      height: 120vh;
+      background: var(--pink);
+      border-radius: 0 0 0 40%;
+      z-index: 0;
+      transform: rotate(-5deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 2rem;
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--warm-gray);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(229, 255, 0, 0.3);
+    }
+
+    /* WORKS */
+    .works {
+      padding: 8rem 3rem;
+      background: var(--bone);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 1rem;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .work-card {
+      background: var(--off-white);
+      border-radius: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .work-card:hover { transform: translateY(-8px); }
+
+    .work-card-visual {
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .work-card:hover .work-card-visual::after { opacity: 0.15; }
+
+    .work-card-info {
+      padding: 1.5rem;
+    }
+
+    .work-card-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-card-desc {
+      font-size: 0.875rem;
+      color: var(--warm-gray);
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 4rem 3rem;
+      background: var(--black);
+      color: var(--off-white);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--light-gray);
+      letter-spacing: 0.05em;
+    }
+
+    /* BILINGUAL */
+    [data-lang="he"] { display: none; }
+    html[lang="he"] [data-lang="en"] { display: none; }
+    html[lang="he"] [data-lang="he"] { display: block; }
+    html[lang="he"] [data-lang="he"] { display: block; }
+
+    /* MOBILE */
+    @media (max-width: 880px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { padding: 6rem 1.5rem 4rem; }
+      .hero::before { width: 100vw; border-radius: 0 0 0 30%; }
+      .works { padding: 4rem 1.5rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">YUV</div>
+    <div class="lang-toggle">
+      <button class="active" data-lang-btn="en">EN</button>
+      <button data-lang-btn="he">HE</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-lang="en">Digital craft studio</p>
+      <p class="hero-eyebrow" data-lang="he">סטודיו לעיצוב דיגיטלי</p>
+
+      <h1 class="hero-headline" data-lang="en">We build<br>things that<br>mean it.</h1>
+      <h1 class="hero-headline" data-lang="he">אנחנו בונים<br>דברים ששווה<br>אותם.</h1>
+
+      <p class="hero-sub" data-lang="en">A studio at the intersection of design and technology. We create digital experiences that feel alive — from concept to code.</p>
+      <p class="hero-sub" data-lang="he">סטודיו בנקודת המפגש בין עיצוב לטכנולוגיה. אנחנו יוצרים חוויות דיגיטליות שמרגישות חיות — מקונספט ועד קוד.</p>
+
+      <a href="#" class="hero-cta" data-lang="en">
+        See our work
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="hero-cta" data-lang="he">
+        העבודות שלנו
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="works">
+    <p class="section-label" data-lang="en">Selected work</p>
+    <p class="section-label" data-lang="he">עבודות נבחרות</p>
+
+    <div class="works-grid">
+      <article class="work-card">
+        <div class="work-card-visual" style="background: linear-gradient(135deg, #FF1464 0%, #E5FF00 100%);"></div>
+        <div class="work-card-info">
+          <h3 class="work-card-title" data-lang="en">Brand Flow</h3>
+          <h3 class="work-card-title" data-lang="he">ברנד פלו</h3>
+          <p class="work-card-desc" data-lang="en">Full brand identity system with motion guidelines and web presence.</p>
+          <p class="work-card-desc" data-lang="he">מערכת זהות מותג מלאה עם הנחיות תנועה ונוכחות ברשת.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-card-visual" style="background: linear-gradient(135deg, #E5FF00 0%, #FF1464 100%);"></div>
+        <div class="work-card-info">
+          <h3 class="work-card-title" data-lang="en">Viral Studio</h3>
+          <h3 class="work-card-title" data-lang="he">סטודיו ויראלי</h3>
+          <p class="work-card-desc" data-lang="en">Video content system for social-first brands at scale.</p>
+          <p class="work-card-desc" data-lang="he">מערכת תוכן וידאו למותגים עם פוקל ראשון ברשתות חברתיות.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-card-visual" style="background: linear-gradient(135deg, #0A0A0A 0%, #FF1464 100%);"></div>
+        <div class="work-card-info">
+          <h3 class="work-card-title" data-lang="en">Dash Framework</h3>
+          <h3 class="work-card-title" data-lang="he">דשבורד פריימוורק</h3>
+          <p class="work-card-desc" data-lang="en">Internal analytics dashboard with real-time data visualization.</p>
+          <p class="work-card-desc" data-lang="he">דשבורד אנליטיקס פנימי עם ויזואליזציה של נתונים בזמן אמת.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">YUV</div>
+      <p class="footer-copy">&copy; 2026 YUV Digital Craft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const btns = document.querySelectorAll('[data-lang-btn]');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const lang = btn.dataset.langBtn;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+        document.title = lang === 'he' ? 'YUV — עיצוב דיגיטלי' : 'YUV — Digital Craft';
+      });
+    });
+  </script>
+
+</body>
+</html>
